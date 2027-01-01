@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Wesley Kyle De Guzman</title>
+<meta name="description" content="Wesley Kyle De Guzman: work, projects, timeline and photos.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --bg2:#f7f7f5; --panel:#f4f4f1; --line:rgba(0,0,0,0.126); --line2:rgba(0,0,0,0.224);
+  --fg:#121212; --mid:#55565a; --dim:#8b8c90;
+  --sans:"Geist","Inter",system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pad:clamp(16px,2.4vw,32px);
+  --mx:-999px; --my:-999px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #111;outline-offset:3px;border-radius:4px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 var(--pad)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--dim)}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:12px;top:12px;z-index:100;background:#111;color:#fff;padding:10px 14px}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.88);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;height:56px;gap:8px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;min-height:44px;margin-right:auto}
+.brand i{width:18px;height:18px;border-radius:4px;background:var(--fg);display:block;position:relative}
+.brand i::after{content:"";position:absolute;inset:5px 5px 5px 9px;background:var(--bg)}
+.nav nav{display:flex}
+.nav nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;font-size:14px;color:var(--mid);transition:color .15s}
+.nav nav a:hover{color:var(--fg)}
+.kbtn{display:flex;align-items:center;gap:10px;min-height:44px;height:44px;padding:0 6px 0 12px;margin-left:8px;border:0;background:none;color:var(--mid);font:inherit;font-size:14px;cursor:pointer}
+.kbtn span.box{display:flex;align-items:center;gap:10px;height:32px;padding:0 8px 0 12px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2)}
+.kbtn:hover{color:var(--fg)}
+kbd{font-family:var(--mono);font-size:11px;color:var(--mid);border:1px solid var(--line2);border-radius:4px;padding:1px 6px;background:#f1f1ee}
+
+/* hero */
+.hero{padding-top:clamp(28px,4.2vw,52px)}
+.hero-top{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end}
+h1{margin:0;font-weight:600;font-size:clamp(31px,4.35vw,62px);line-height:1.02;letter-spacing:-.045em;max-width:19.5em;text-wrap:balance}
+h1 span{color:var(--dim)}
+.hero-meta{display:grid;gap:6px;text-align:right;padding-bottom:6px;white-space:nowrap}
+.hero-meta b{font-weight:400;color:var(--mid)}
+.stage{margin-top:clamp(22px,3vw,40px);display:grid;grid-template-columns:minmax(0,.29fr) minmax(0,1fr) minmax(0,.46fr);grid-template-areas:"p k c" "p k t";gap:14px}
+.stage .f-fit{grid-area:p}.stage .f-ken{grid-area:k}.stage .f-cfop{grid-area:c}.stage .f-tayo{grid-area:t}
+
+.understage{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-top:18px;min-height:24px}
+@media (hover:none),(max-width:700px){.understage .hint{display:none}}
+
+/* frames */
+.frame{position:relative;display:flex;flex-direction:column;min-width:0;border-radius:12px;background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 0 rgba(0,0,0,0.084) inset,0 30px 60px -30px rgba(0,0,0,.22);overflow:hidden;isolation:isolate}
+.frame::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
+  background:radial-gradient(320px circle at var(--mx) var(--my),rgba(0,0,0,1.000),transparent 65%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0)}
+.frame::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(420px circle at var(--mx) var(--my),rgba(0,0,0,0.098),transparent 60%)}
+.bar{flex:none;display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-bottom:1px solid var(--line);background:#f1f1ee;font-family:var(--mono);font-size:11.5px;color:var(--mid);white-space:nowrap}
+.bar .dots{display:flex;gap:5px;flex:none}
+.bar .dots i{width:8px;height:8px;border-radius:50%;background:#d6d6d1}
+.bar .n{color:var(--dim)}
+.bar .t{color:var(--fg);overflow:hidden;text-overflow:ellipsis}
+.bar .r{margin-left:auto;color:var(--dim);overflow:hidden;text-overflow:ellipsis}
+.shot{flex:1;min-height:0;position:relative;overflow:hidden;background:#fff}
+.shot img{width:100%;height:100%;object-fit:cover}
+.f-ken .shot{aspect-ratio:16/9}
+.stage .f-cfop .shot img,.stage .f-tayo .shot img{position:absolute;inset:0}
+.stage .f-cfop .shot img{object-position:top}
+.stage .f-fit .screen{position:absolute;inset:7px}
+a.frame{transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .2s}
+a.frame:hover{transform:translateY(-3px);border-color:var(--line2)}
+
+/* phone */
+.phone{border-radius:26px;padding:7px;background:#f6f6f3;border-color:var(--line2)}
+.phone .screen{flex:1;min-height:0;border-radius:20px;overflow:hidden;background:#fff;display:flex;flex-direction:column;position:relative}
+.ig{flex:none;display:flex;align-items:center;gap:8px;padding:10px 10px 9px;font-size:12px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.ig i{flex:none;width:22px;height:22px;border-radius:50%;background:#f2c230;display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:700;color:#fff}
+.ig small{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--dim)}
+.feed{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:4px}
+.feed img{width:100%;height:auto;flex:none}
+.phone .cap{position:absolute;left:0;right:0;bottom:0;padding:34px 12px 11px;background:linear-gradient(transparent,rgba(0,0,0,.22) 55%);font-family:var(--mono);font-size:11px;color:var(--mid);display:flex;gap:8px;z-index:1;white-space:nowrap;overflow:hidden}
+.phone .cap b{color:var(--fg);font-weight:500}
+
+/* launch sections */
+.launch{position:relative;padding-top:clamp(72px,10vw,150px)}
+.launch-head{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;border-top:1px solid var(--line);padding-top:20px}
+.eyebrow{grid-column:1/-1;display:flex;gap:14px;align-items:center}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--ac)}
+h2{margin:0;font-weight:600;font-size:clamp(46px,9.6vw,148px);line-height:.9;letter-spacing:-.055em}
+.lede{font-size:clamp(17px,1.55vw,22px);line-height:1.3;letter-spacing:-.015em;color:var(--mid);margin:0 0 6px;max-width:26em}
+.lede b{color:var(--fg);font-weight:500}
+.open{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:10px;font-size:15px;font-weight:500;color:var(--fg)}
+.open::after{content:"\2192";transition:transform .2s}
+.open:hover::after{transform:translateX(4px)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.figs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.figs div{padding:16px 16px 0 0}
+.figs div+div{padding-left:20px;border-left:1px solid var(--line)}
+.figs strong{display:block;font-weight:600;font-size:clamp(30px,5vw,76px);line-height:1;letter-spacing:-.05em}
+.figs.spec strong{font-size:clamp(20px,2.4vw,34px);letter-spacing:-.035em;line-height:1.1}
+.figs span{display:block;margin-top:8px}
+.plinth{position:relative;margin-top:clamp(28px,4vw,56px)}
+.plinth::before{content:"";position:absolute;left:8%;right:8%;top:-4%;height:60%;z-index:-1;background:radial-gradient(closest-side,var(--ac),transparent);opacity:.14;filter:blur(40px)}
+.plinth .frame{border-radius:14px}
+.plinth .bar{height:40px;font-size:12px}
+.plinth .bar .url{margin:0 auto;display:flex;align-items:center;height:24px;padding:0 44px;border-radius:6px;background:#f6f6f3;border:1px solid var(--line);color:var(--mid)}
+.plinth .bar .sp{width:38px;flex:none}
+
+/* fit6 phones */
+.floor{position:relative;border:1px solid var(--line);border-radius:14px;background:linear-gradient(#f6f6f3,#f6f6f3);overflow:hidden}
+.floor::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 100%,#fff,transparent 70%);mask-image:radial-gradient(ellipse at 50% 100%,#fff,transparent 70%);opacity:.7}
+.phones{position:relative;display:flex;justify-content:center;align-items:flex-start;gap:clamp(14px,2.6vw,40px);padding:clamp(28px,5vw,72px) 20px 0;margin-bottom:-150px}
+.phones .phone{flex:none;width:clamp(210px,23vw,318px)}
+.phones .phone:nth-child(2){margin-top:clamp(0px,3vw,44px)}
+.phones .phone:nth-child(3){margin-top:clamp(0px,6vw,88px)}
+.phones .feed img{aspect-ratio:397/495;object-fit:cover}
+.igf{display:flex;gap:14px;padding:11px 12px 80px;font-family:var(--mono);font-size:10.5px;color:var(--dim)}
+
+/* tayo */
+.tayo-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.34fr);gap:0;align-items:end}
+.lino{position:relative;z-index:4;margin:0 0 0 -14%;width:104%;max-width:none;filter:drop-shadow(0 30px 40px rgba(0,0,0,.18))}
+
+/* timeline */
+.block{padding-top:clamp(72px,10vw,150px)}
+.block-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding-top:20px;margin-bottom:clamp(20px,3vw,40px)}
+h3{margin:0;font-weight:600;font-size:clamp(34px,5vw,72px);letter-spacing:-.05em;line-height:1}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows :is(a,.r){display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1.3fr) 130px;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);min-height:44px;transition:padding .25s,background .25s}
+.rows a:hover{padding-left:12px;background:linear-gradient(90deg,rgba(0,0,0,0.049),transparent 60%)}
+.rows .nm{font-size:clamp(19px,2vw,28px);font-weight:500;letter-spacing:-.03em}
+.rows .ft{color:var(--mid)}
+.rows .kd{text-align:right}
+
+/* archive */
+.archive{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;align-items:stretch}
+.archive figure{margin:0}
+.archive .shot{aspect-ratio:4/5}
+.archive .big .shot{aspect-ratio:auto;height:100%}
+.archive .col{display:grid;gap:14px}
+.archive .small{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+/* info */
+.info{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.info .frame .shot{aspect-ratio:3/4}
+.info p{margin:0 0 28px;font-size:clamp(22px,2.7vw,40px);line-height:1.12;letter-spacing:-.035em;font-weight:500;max-width:24em;text-wrap:pretty}
+.info p span{color:var(--dim)}
+.links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.links a{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:84px;padding:14px 16px 14px 0;border-bottom:1px solid var(--line);font-size:17px;font-weight:500;overflow-wrap:anywhere}
+.links a+a{padding-left:20px;border-left:1px solid var(--line)}
+.links a:hover{color:#111;background:rgba(0,0,0,0.042)}
+footer{margin-top:clamp(64px,8vw,120px);border-top:1px solid var(--line);padding:22px 0 34px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+/* palette */
+dialog{width:min(620px,calc(100vw - 24px));max-height:min(540px,80vh);margin:12vh auto auto;padding:0;border:1px solid var(--line2);border-radius:14px;background:#f1f1ee;color:var(--fg);box-shadow:0 40px 120px rgba(0,0,0,.2);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(0,0,0,.18)}
+.pin{flex:none;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line)}
+.pin input{flex:1;min-width:0;height:54px;border:0;background:none;color:var(--fg);font:inherit;font-size:17px;outline:none}
+.pin input::placeholder{color:var(--dim)}
+.plist{list-style:none;margin:0;padding:6px;overflow:auto}
+.plist .grp{padding:10px 10px 6px}
+.plist a{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border-radius:8px;font-size:15px}
+.plist a img,.plist a .ico{flex:none;width:44px;height:30px;border-radius:5px;object-fit:cover;border:1px solid var(--line);background:#ecece8;display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--mid)}
+.plist a small{margin-left:auto;color:var(--dim);font-family:var(--mono);font-size:11px;text-align:right}
+.plist a[aria-selected="true"]{background:rgba(0,0,0,0.112)}
+.pempty{padding:26px 16px;color:var(--dim)}
+.pfoot{flex:none;display:flex;gap:16px;padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:11px;color:var(--dim)}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  a.frame,.rows :is(a,.r),.open::after{transition:none}
+  a.frame:hover{transform:none}
+}
+@media (hover:none){.frame::before,.frame::after{display:none}}
+
+@media (max-width:900px){
+  .hero-top{grid-template-columns:1fr}
+  .hero-meta{display:none}
+  .launch-head{grid-template-columns:1fr}
+  .rows :is(a,.r){grid-template-columns:86px minmax(0,1fr);gap:4px 14px}
+  .rows .ft{grid-column:2}
+  .rows .kd{display:none}
+  .info{grid-template-columns:1fr}
+  .info .frame{max-width:220px}
+  .links{grid-template-columns:1fr}
+  .links a+a{padding-left:0;border-left:0}
+}
+@media (max-width:700px){
+  .nav nav a{padding:0 8px;font-size:13.5px}
+  .brand b{display:none}
+  .kbtn{margin-left:0;padding:0}
+  .kbtn .lbl{display:none}
+  .kbtn span.box{padding:0 8px}
+  .stage{grid-template-columns:minmax(0,.8fr) minmax(0,1fr);grid-template-areas:"k k" "p c" "p t";gap:10px}
+  .bar{height:30px;padding:0 10px;font-size:10.5px}
+  .bar .dots,.cap .xs{display:none}
+  .stage .f-cfop .bar .r,.stage .f-tayo .bar .r{display:none}
+  .stage .f-cfop .shot,.stage .f-tayo .shot{aspect-ratio:16/10}
+  .figs,.figs.three{grid-template-columns:1fr 1fr}
+  .figs div{padding:14px 10px 14px 0;border-bottom:1px solid var(--line)}
+  .figs div+div{padding-left:14px}
+  .figs div:nth-child(odd){border-left:0;padding-left:0}
+  .figs.three div:last-child{grid-column:1/-1}
+  .plinth .bar .url{padding:0 18px}
+  .plinth .bar .sp{display:none}
+  .phones{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;padding:24px 16px 0;margin-bottom:-70px;scrollbar-width:none}
+  .phones .phone{width:230px;scroll-snap-align:center;margin-top:0!important}
+  .tayo-row{grid-template-columns:1fr}
+  .lino{width:46%;margin:-16% 0 0 auto}
+  .archive{grid-template-columns:1fr 1fr}
+  .archive .big{grid-column:1/-1}
+  .archive .big .shot{aspect-ratio:4/5;height:auto}
+  .archive .col{display:contents}
+}
+:root{--k:#141413;--paper:#fbfaf6;--yel:#ffd21f;--red:#e8334a;--bmono:"Geist Mono",ui-monospace,Menlo,monospace}
+@font-face{font-family:"Archivo";font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo.woff2) format("woff2")}
+.b-board{position:relative;width:100%;aspect-ratio:16/9.6;container-type:inline-size;overflow:hidden;
+ background:#e4dfd3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+ box-shadow:inset 0 0 0 10px #f4f2ec,inset 0 0 0 11px #bdb7a9,inset 0 14px 30px -12px #0005}
+.b-pin{position:absolute;left:var(--x);top:var(--y);width:var(--w);transform:rotate(var(--r,0deg));text-decoration:none;display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+ background:var(--paper);box-shadow:0 1px 1px #0003,0 6px 14px -4px #0006;transition:box-shadow .15s,transform .15s}
+.b-pin:hover{box-shadow:0 1px 1px #0003,0 14px 26px -6px #0008}
+.b-pin.b-drag{cursor:grabbing;transition:none;transform:rotate(var(--r,0deg)) scale(1.03);box-shadow:0 2px 2px #0003,0 26px 40px -10px #0009}
+.b-pin::before{content:"";position:absolute;z-index:2;left:var(--px,50%);top:-7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9 0 12%,var(--pc,var(--red)) 30% 70%,#0006 100%);box-shadow:2px 5px 4px -1px #0007}
+.b-print{padding:.75cqw .75cqw 0}.b-print .b-cap{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:.6cqw .1cqw .7cqw;font:500 max(10px,.82cqw)/1.2 var(--bmono)}
+.b-print .b-cap b{font:900 max(14px,1.5cqw)/1 "Archivo";font-stretch:62%;text-transform:uppercase}
+.b-pola{padding:.7cqw .7cqw 0}.b-pola img{aspect-ratio:1;object-fit:cover}.b-pola .b-cap{padding:.7cqw 0 .9cqw;font:400 max(10px,.8cqw)/1.2 var(--bmono);text-align:center}
+.b-name{background:var(--k);color:var(--paper);padding:1.6cqw 1.8cqw 1.5cqw;--pc:var(--yel)}
+.b-name h1{margin:0;font-weight:900;font-stretch:62%;font-size:7.5cqw;line-height:.82;text-transform:uppercase;letter-spacing:-.01em}.b-name h1 span{display:block;white-space:nowrap}
+.b-card{padding:1.3cqw 1.4cqw;font:400 max(11px,.92cqw)/1.5 var(--bmono);background-image:linear-gradient(#0000 calc(100% - 1px),#9db4d255 0);background-size:100% 1.5em;background-position:0 1.3cqw}
+.b-card b{font-weight:500;text-decoration:underline;text-underline-offset:3px}.b-card p{margin:0}.b-card .b-h{color:var(--red);text-transform:uppercase;letter-spacing:.08em}
+.b-card a{display:block}.b-card a:hover{background:var(--yel)}
+.b-note{background:var(--yel);padding:1.2cqw 1.3cqw 1.1cqw;--pc:#1b1b1b}
+.b-note .b-big{font-weight:900;font-stretch:62%;font-size:6.4cqw;line-height:.8;text-transform:uppercase}.b-note p{margin:.6cqw 0 0;font:500 max(10px,.85cqw)/1.35 var(--bmono)}
+.b-tick{background:var(--red);color:#fff;padding:1cqw 1.3cqw;font:500 max(10px,.8cqw)/1.3 var(--bmono);--pc:var(--yel);border-left:.5cqw dotted var(--paper)}
+.b-tick b{display:block;font:900 max(15px,1.9cqw)/.95 "Archivo";font-stretch:62%;text-transform:uppercase;margin:.2cqw 0}
+.b-hint{position:absolute;right:26px;bottom:18px;font:400 11px var(--bmono);color:#0009;pointer-events:none}
+@media(max-width:760px){
+ .b-board{aspect-ratio:auto;display:flex;flex-direction:column;align-items:center;gap:30px;padding:36px 22px 60px;container-type:normal}
+ .b-pin{position:relative;left:auto;top:auto;width:var(--mw,82%);touch-action:auto;cursor:pointer}.b-pin:nth-child(even){align-self:flex-end}.b-pin:nth-child(odd){align-self:flex-start}
+ .b-name{width:100%;align-self:center!important}.b-name h1{font-size:17.5vw}
+ .b-print{padding:10px 10px 0}.b-print .b-cap,.b-pola .b-cap{padding:9px 2px 11px;font-size:11px}.b-print .b-cap b{font-size:19px}.b-pola{padding:9px 9px 0}
+ .b-card{padding:16px;font-size:12.5px;background-position:0 16px}.b-note{padding:16px}.b-note .b-big{font-size:76px}.b-note p{font-size:12px}.b-tick{padding:14px 16px;font-size:11.5px}.b-tick b{font-size:26px}
+ .b-hint{display:none}}
+
+.b-board{margin-top:clamp(22px,3vw,40px);border-radius:10px;color:var(--k);aspect-ratio:16/9}
+.b-board img{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none;max-width:none}
+.b-pin{color:var(--k)}.b-note .b-big{font-family:"Archivo",sans-serif}
+.b-lino{position:absolute;background:none!important;box-shadow:none!important;filter:drop-shadow(0 6px 6px #0005)}.b-lino::before{display:none}
+@media(max-width:760px){.b-board{aspect-ratio:auto}.b-lino{width:34%!important}}
+
+.archive{grid-template-columns:repeat(3,1fr)!important}
+.about{background:#ffd21f;color:#141413;border-radius:14px;padding:clamp(22px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,48px)}
+.about h4{margin:0;font-size:clamp(34px,5.4vw,78px);line-height:.98;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+.about p{margin:0 0 14px;font-size:clamp(16px,1.35vw,19px);line-height:1.45}
+.about dl{grid-column:1/-1;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid #0003;padding-top:16px}
+.about dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.02em;opacity:.7}.about dd{margin:4px 0 0;font-weight:500}
+.cv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,64px);margin:clamp(28px,4vw,56px) 0}
+.cv h5{margin:0 0 12px;font-weight:400}
+.cv .rows .r{grid-template-columns:104px minmax(0,1fr);gap:2px 16px;padding:14px 0}.cv .rows .ft{grid-column:2}.cv .rows .nm{font-size:clamp(17px,1.5vw,21px)}
+@media(max-width:760px){.about,.cv{grid-template-columns:1fr}.about dl{grid-template-columns:1fr}.archive{grid-template-columns:1fr 1fr!important}}
+
+.figs.awards{grid-template-columns:repeat(5,1fr)}@media(max-width:760px){.figs.awards{grid-template-columns:1fr 1fr}.nav nav a[href="#experience"],.nav nav a[href="#work"]{display:none}}
+.b-badge{padding:2.2cqw 1.2cqw 1.1cqw;font:400 max(10px,.8cqw)/1.35 var(--bmono);border-top:.9cqw solid var(--k)}
+.b-badge b{display:block;font:900 max(14px,1.55cqw)/1 "Archivo";font-stretch:62%;text-transform:uppercase;margin:.3cqw 0 .5cqw}
+.b-badge .b-k{display:block;color:var(--red);text-transform:uppercase;letter-spacing:.08em}
+.b-award{padding:1.1cqw 1cqw 1cqw;text-align:center;border:1px solid #0002;outline:1px solid #0002;outline-offset:-.5cqw}
+.b-award .b-big{font:900 4.6cqw/.9 "Archivo";font-stretch:62%;color:var(--red);text-transform:uppercase}.b-award p{margin:.5cqw 0 0;font:500 max(10px,.78cqw)/1.3 var(--bmono)}
+.b-third .b-big{color:var(--k)}
+.b-blue{background:#cfe6ff}.b-blue .b-big{font-size:3.6cqw}
+.b-note .b-big,.b-award .b-big{font-family:"Archivo",sans-serif}
+.b-snd{position:absolute;left:22px;bottom:10px;min-height:44px;padding:0 6px;border:0;background:none;font:400 11px var(--bmono);color:#0009;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.b-pin.gone{visibility:hidden}
+@media(max-width:760px){.b-badge{padding:22px 14px 14px;font-size:12px;border-top-width:10px}.b-badge b{font-size:22px}.b-award{padding:16px}.b-award .b-big{font-size:64px}.b-award p{font-size:12px}.b-blue .b-big{font-size:54px}.b-snd{position:static;align-self:center!important}}
+#sheet{width:min(940px,calc(100vw - 20px));max-height:calc(100dvh - 40px);margin:auto;padding:0;border:0;border-radius:4px;background:#fbfaf6;color:#141413;overflow:auto;box-shadow:0 2px 2px #0003,0 40px 90px -20px #000a;transform-origin:0 0}
+#sheet[open]{display:block}
+#sheet::backdrop{background:rgba(20,20,18,.32)}
+#sheet .x{position:sticky;top:0;float:right;width:48px;height:48px;border:0;background:none;font:400 26px/1 var(--sans);cursor:pointer;color:#141413;z-index:2}
+#sheet .x:hover{color:var(--red)}
+#sheet .dot{position:sticky;top:8px;display:block;width:18px;height:18px;margin:0 auto -18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9 0 12%,var(--red) 30% 70%,#0006 100%);box-shadow:2px 5px 4px -1px #0007;z-index:1}
+.w{padding:clamp(34px,5vw,60px) clamp(20px,5vw,60px) clamp(24px,4vw,48px)}
+.w h2{margin:10px 0 12px;font-size:clamp(36px,6vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:600;text-wrap:balance}
+.w-lede{margin:0;font-size:clamp(17px,1.6vw,21px);line-height:1.4;max-width:34em;color:#3b3b38}
+.w-figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px;margin:26px 0 6px;padding-top:18px;border-top:1px solid #0002}
+.w-figs strong{display:block;font-size:clamp(34px,4.6vw,58px);line-height:1;letter-spacing:-.045em;font-weight:600}.w-figs span{display:block;margin-top:6px;color:#55565a}
+.w-list{list-style:none;margin:22px 0 0;padding:0}.w-list li{padding:13px 0;border-top:1px solid #0002;font-size:16px;line-height:1.45;max-width:46em}
+.w-img{display:block;width:100%;height:auto;border-radius:6px;margin-top:24px}
+.w-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.w .open{margin-top:18px}
+.w-photo{padding:clamp(34px,4vw,48px) clamp(14px,3vw,36px) 18px;text-align:center}.w-photo .w-img{margin:0 auto 12px;width:auto;max-width:100%;max-height:calc(100dvh - 190px);border-radius:2px}
+
+#tlpage .block{padding-top:clamp(20px,3vw,40px)}
+.tl-h{font-size:clamp(48px,9vw,128px);max-width:none;margin:10px 0 8px}
+.tl-run{position:relative;margin-top:clamp(30px,5vw,70px);--lx:50%}
+.tl-line{position:absolute;left:var(--lx);top:0;bottom:0;width:4px;margin-left:-2px;border-radius:2px;background:#0000001a}
+.tl-line i{position:absolute;left:0;top:0;width:100%;height:var(--p,0px);border-radius:2px;background:#e8334a}
+.tl-line b{position:absolute;left:50%;top:var(--p,0px);width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8e9b,#e8334a 55%,#a3142a);box-shadow:0 3px 6px #0006}
+.tl-year{position:relative;padding-bottom:clamp(30px,5vw,70px)}
+.tl-year>h2{position:relative;z-index:2;width:max-content;margin:0 auto clamp(18px,3vw,36px);padding:2px 18px 0;background:#141413;color:#fbfaf6;border-radius:10px;font:900 clamp(54px,9vw,120px)/1 "Archivo",sans-serif;font-stretch:62%;letter-spacing:-.01em;rotate:-2deg}
+.tl-year:nth-child(odd)>h2{rotate:1.5deg;background:#ffd21f;color:#141413}
+.tl-year>div{display:flex;flex-direction:column;gap:clamp(14px,2vw,22px)}
+.tl-e{position:relative;width:calc(50% - clamp(28px,4vw,56px));background:#fbfaf6;border:1px solid #0000001f;border-top:8px solid var(--ac,#141413);border-radius:12px;padding:14px 18px 16px;box-shadow:0 1px 1px #0002,0 14px 26px -16px #0006;transition:transform .5s cubic-bezier(.2,.8,.3,1.2),opacity .5s}
+.tl-e:nth-child(4n+1){--ac:#e8334a}.tl-e:nth-child(4n+2){--ac:#ffd21f}.tl-e:nth-child(4n+3){--ac:#8fc8ff}
+.tl-e:nth-child(even){margin-left:auto}
+.tl-e::before{content:"";position:absolute;top:26px;width:clamp(28px,4vw,56px);height:2px;background:#0000002b;left:100%}
+.tl-e:nth-child(even)::before{left:auto;right:100%}
+.tl-e::after{content:"";position:absolute;top:20px;left:calc(100% + clamp(28px,4vw,56px) - 7px);width:14px;height:14px;border-radius:50%;background:#fbfaf6;border:3px solid #141413;box-sizing:border-box}
+.tl-e:nth-child(even)::after{left:auto;right:calc(100% + clamp(28px,4vw,56px) - 7px)}
+.tl-e.on::after{background:var(--ac)}
+.tl-e>.mono{display:block;margin-bottom:6px}
+.tl-e h3{margin:0;font:900 clamp(22px,2.4vw,34px)/.95 "Archivo",sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:.005em}
+.tl-r{margin:6px 0 0;font-weight:500;font-size:15px;line-height:1.3}
+.tl-e summary{list-style:none;cursor:pointer;min-height:44px}.tl-e summary::-webkit-details-marker{display:none}
+.tl-more{display:inline-flex;align-items:center;gap:6px;margin-top:10px}.tl-more::after{content:"+";font-size:16px;line-height:1;transition:rotate .3s}
+.tl-e details[open] .tl-more::after{rotate:45deg}
+.tl-e ul{margin:12px 0 0;padding:12px 0 0 18px;border-top:1px dashed #0003}.tl-e li{margin:6px 0;line-height:1.45;font-size:15px}
+.tl-js .tl-e:not(.on){opacity:.35;transform:translateY(18px) rotate(var(--tr,-1deg))}.tl-js .tl-e:nth-child(even):not(.on){--tr:1deg}
+@media(max-width:760px){.tl-run{--lx:9px}.tl-year>h2{margin-left:30px;font-size:64px}.tl-e,.tl-e:nth-child(even){width:auto;margin-left:34px}
+ .tl-e::before,.tl-e:nth-child(even)::before{left:auto;right:100%;width:18px}.tl-e::after,.tl-e:nth-child(even)::after{left:auto;right:calc(100% + 18px)}}
+@media(prefers-reduced-motion:reduce){.tl-e{transition:none}.tl-js .tl-e:not(.on){opacity:1;transform:none}}
+[hidden]{display:none!important}
+.nav nav a[aria-current]{color:var(--fg)}
+#backlink{margin-top:18px}
+#top>.block:first-of-type,.launch{scroll-margin-top:72px}
+.hero{padding-top:14px}
+.b-board{margin:0 auto;width:min(100%,calc((100dvh - 96px)*16/9));min-width:min(100%,900px)}
+.b-name{padding:1.3cqw 1.5cqw 1.2cqw;cursor:grab;background:var(--paper)!important;color:var(--k)!important}
+.b-name h1{margin:0;color:var(--k);font:900 3.3cqw/.88 "Archivo",sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em;max-width:none}
+.b-name p{margin:.6cqw 0 0;font:400 max(10px,.85cqw)/1.3 var(--bmono)}
+footer{display:none}
+@media(min-width:761px){#board{aspect-ratio:16/12;width:100%;min-width:0}}
+@media(max-width:760px){.b-board{width:100%;min-width:0}.b-name{padding:16px;width:100%!important}.b-name h1{font-size:44px}.b-name p{font-size:12px}}
+.w-list.job{margin-top:8px;max-width:60em}.launch .w-list.job li{font-size:17px}
+#more .tl-e{grid-template-columns:120px minmax(0,1fr)}
+.nav nav a[href="#projects"],.nav nav a[href="#work"]{display:flex!important}
+@media(max-width:760px){.kbtn{display:none}.nav nav a{padding:0 6px;font-size:13px}.nav .wrap{gap:2px}#more .tl-e{grid-template-columns:42px minmax(0,1fr)}}
+
+.arch-lede{margin:0 0 clamp(24px,3vw,44px);font-size:clamp(22px,2.7vw,40px);line-height:1.12;letter-spacing:-.035em;font-weight:500;max-width:22em;text-wrap:pretty}
+.arch{columns:3;column-gap:16px}.arch figure{margin:0 0 22px;break-inside:avoid}.arch img{display:block;width:100%;height:auto;border-radius:6px}
+.arch img[width="281"],.arch img[width="280"]{width:min(100%,281px)}
+.arch figcaption{margin-top:8px}
+@media(max-width:760px){.arch{columns:2;column-gap:10px}}
+
+.gone{visibility:hidden}
+.arch-b{display:block;padding:0;border:0;background:none;cursor:zoom-in;width:100%;text-align:left;transition:transform .2s}.arch-b:hover{transform:translateY(-3px)}
+#sheet.ph{width:min(620px,calc(100vw - 20px))}
+.w-photo{padding:18px 18px 0;text-align:left}
+.w-photo .w-img{margin:0;width:100%;max-height:calc(100dvh - 240px);object-fit:contain;background:#eeece6;border-radius:2px}
+.w-desc{padding:16px 4px 22px}.w-desc b{display:block;font-size:22px;letter-spacing:-.03em;font-weight:600}.w-desc p{margin:6px 0 10px;font-size:16px;line-height:1.4;color:#3b3b38}
+
+.b-note .b-big.b-sm{font-size:4cqw}.b-blue .b-big{font-size:2.9cqw;line-height:.9}
+#board2{margin-top:8px}
+.mail{margin:0 0 clamp(24px,3vw,40px);display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.mail a{font-size:clamp(24px,5.2vw,76px);font-weight:600;letter-spacing:-.045em;line-height:1.05;text-decoration:underline;text-decoration-thickness:.06em;text-underline-offset:.12em;overflow-wrap:anywhere}
+.mail button{min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:8px;background:var(--bg2);font:inherit;font-size:14px;cursor:pointer;color:var(--fg)}
+.links.contact{margin-bottom:clamp(36px,5vw,72px)}
+@media(max-width:760px){.b-note .b-big.b-sm{font-size:56px}.b-blue .b-big{font-size:38px}}
+
+.b-blue .b-big.b-mid{font-size:4.4cqw}.b-award .b-big{white-space:nowrap}
+#board3{margin-top:8px}
+.b-award .b-big{font-size:min(4.6cqw,4.2cqw)}
+@media(max-width:760px){.b-blue .b-big.b-mid{font-size:60px}}
+
+.b-nasa .b-cap{font-size:max(10px,.78cqw);line-height:1.25}.b-nasa .b-cap b{font:900 1.7cqw/1 "Archivo";font-stretch:62%;color:var(--red);margin-right:.3em}
+.w-top{margin:0 0 22px;max-height:300px;object-fit:cover}.w-sq{width:180px;height:180px;border-radius:50%}
+@media(max-width:760px){.b-nasa .b-cap b{font-size:20px}}
+.credits{margin-top:28px}
+
+/* phone in the FIT6 window */
+.w-split{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:start}
+.phone{container-type:size;--scr:calc(100cqh - 30px);position:sticky;top:20px;width:clamp(200px,24vw,250px);aspect-ratio:9/18.6;margin-top:22px;padding:9px;border-radius:38px;background:#141413;box-shadow:0 1px 0 #fff3 inset,0 30px 50px -22px #000a;rotate:2deg}
+.ph-isl{position:absolute;left:50%;top:17px;width:30%;height:17px;border-radius:10px;background:#141413;transform:translateX(-50%);z-index:2}
+.ph-scr{display:flex;flex-direction:column;height:100%;border-radius:30px;overflow:hidden;background:#fff}
+.ph-scr{display:block;padding-top:30px}
+.ig-shot{display:block;width:100%;height:auto;animation:igs 14s cubic-bezier(.45,0,.3,1) infinite}
+@keyframes igs{0%,14%{transform:translateY(0)}46%,60%{transform:translateY(calc(-100% + var(--scr)))}92%,100%{transform:translateY(0)}}
+@media(max-width:760px){.w-split{grid-template-columns:1fr}.phone{position:relative;top:0;margin:26px auto 6px;width:210px}}
+@media(prefers-reduced-motion:reduce){.ig-shot{animation:none}.ph-scr{overflow-y:auto}}
+/* work and projects: big picture rows */
+.prs{display:flex;flex-direction:column;gap:clamp(56px,9vw,140px)}
+.pr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3.6fr) minmax(0,3.4fr);gap:clamp(10px,1.2vw,18px);align-items:stretch;padding:0;border:0;background:none;color:#141413;font:inherit;text-align:left;cursor:pointer}
+.pa{display:block;aspect-ratio:3/2}.pb{display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.2vw,18px);min-height:0}
+.pn{position:relative;display:block;height:100%;overflow:hidden;border-radius:6px;background:var(--bg,#f1f1ee);color:var(--fg,#141413);transition:transform .45s cubic-bezier(.2,.8,.3,1.25)}
+.pn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.pr:hover .pa .pn,.pr:focus-visible .pa .pn{transform:rotate(-1.2deg) scale(.985)}
+.pr:hover .pb .pn:first-child,.pr:focus-visible .pb .pn:first-child{transform:translate(6px,-8px) rotate(2deg)}
+.pr:hover .pb .pn:last-child,.pr:focus-visible .pb .pn:last-child{transform:translate(-4px,6px) rotate(-1.6deg)}
+.pr:hover .pn img{transform:scale(1.05)}
+.pw{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:clamp(10px,1.3vw,18px)}
+.pw b{font:900 clamp(30px,4.4vw,68px)/.86 "Archivo",sans-serif;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em}
+.pw.xl b{font-size:clamp(46px,9.5vw,150px)}
+.pw i{font-style:normal;font-size:clamp(11px,1vw,14px);line-height:1.25;font-weight:500}
+.pw.ln{box-shadow:inset 0 0 0 1px #00000024}
+.pcode{background:#141413}.pcode .mono{position:absolute;left:clamp(14px,2vw,30px);top:clamp(14px,2vw,30px);color:#8fe08f;text-transform:none;letter-spacing:0;font-size:clamp(11px,1.5vw,21px);line-height:1.6}
+.pmap{background:#cfe6ff}
+.dots{position:absolute;inset:0;background:radial-gradient(circle,#14141333 1.5px,#0000 2px) 0 0/22px 22px}.dots::after{content:"";position:absolute;left:62%;top:36%;width:16px;height:16px;border-radius:50%;background:#e8334a;box-shadow:0 0 0 8px #e8334a33,-140px 70px 0 -3px #e8334a,-230px -30px 0 -4px #e8334a;animation:ping 1.8s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #e8334a66,-140px 70px 0 -3px #e8334a,-230px -30px 0 -4px #e8334a}100%{box-shadow:0 0 0 26px #e8334a00,-140px 70px 0 -3px #e8334a,-230px -30px 0 -4px #e8334a}}
+.pcube{background:#141413}.cb{position:absolute;top:12%;bottom:12%;left:50%;aspect-ratio:1;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6%}.cb s{border-radius:14%}
+.pt{display:flex;flex-direction:column;gap:2px;padding-left:clamp(4px,1vw,16px)}
+.pt>b{font:900 clamp(22px,2.1vw,32px)/.95 "Archivo",sans-serif;font-stretch:62%;text-transform:uppercase}
+.pt>i{font-size:clamp(15px,1.3vw,19px);margin-top:2px}.prole{font-size:14px;font-weight:600;margin-top:6px;line-height:1.25}
+.pd{margin-top:auto;font-size:15px;line-height:1.35;font-weight:500;letter-spacing:-.01em}
+.go{margin-top:12px;display:inline-flex;align-items:center;gap:6px}.go::after{content:"";width:8px;height:8px;border-radius:50%;background:#e8334a;transition:transform .3s}.pr:hover .go::after{transform:scale(1.8)}
+@media(max-width:760px){.pr{grid-template-columns:1fr}.pb{grid-template-rows:none;grid-template-columns:1fr 1fr}.pb .pn{aspect-ratio:4/3;height:auto}.pt{padding:6px 0 0}.pd{margin-top:10px}.pw.xl b{font-size:clamp(46px,17vw,90px)}.pw b{font-size:clamp(30px,10vw,46px)}}
+@media(prefers-reduced-motion:reduce){.pn,.pn img{transition:none}.pr:hover .pn,.pr:hover .pn img{transform:none!important}.dots::after{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Wesley Kyle De Guzman, home"><i></i><b>Wesley Kyle</b></a>
+    <nav aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#archive">Archive</a>
+      <a href="#blog">Blog</a>
+      <a href="#info">Contact</a>
+    </nav>
+    <button class="kbtn" id="kopen" type="button" aria-haspopup="dialog" aria-label="Open project search"><span class="box"><span class="lbl">Jump to</span><kbd>K</kbd></span></button>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap"><a class="open back" id="backlink" href="#top" hidden>Back to the board</a></div>
+<section class="hero wrap">
+  <div class="b-board" id="board"><div class="b-pin b-name" style="--x:3%;--y:5.3%;--w:27%;--r:-1deg;--pc:var(--yel);--px:8%"><h1>Wesley Kyle De Guzman</h1><p>Toronto. Product, operations, and things I build.</p></div>
+<a class="b-pin b-print" href="#kendama" data-open="kendama" style="--x:5%;--y:36%;--w:26%;--r:-1.4deg"><img src="photos/kendama-island.jpg" width="1536" height="864" alt="Kendama Island cover art"><span class="b-cap"><b>Kendama Island</b><span>Roblox game, 2026</span></span></a>
+<a class="b-pin b-note" href="#fit6" data-open="fit6" style="--x:37%;--y:7%;--w:15.5%;--r:2.5deg;--pc:#1b1b1b;--mw:70%"><div class="b-big">700K+</div><p>followers, Filipinos in the 6ix. Head of Operations and Product Manager since May 2022.</p></a>
+<a class="b-pin b-print" href="#work" data-open="atsign" style="--x:57%;--y:5.3%;--w:15%;--r:2deg;--pc:var(--yel)"><img src="photos/golden-gate.jpg" width="1280" height="853" alt="Golden Gate Bridge, San Francisco"><span class="b-cap"><b>Atsign</b><span>Consultant PM, California</span></span></a>
+<a class="b-pin b-pola b-nasa" href="#projects" data-open="awards" style="--x:80%;--y:8%;--w:11%;--r:-3deg;--mw:56%"><img src="photos/nasa-earth.jpg" width="500" height="500" alt="Earth seen from Apollo 17, NASA photo"><span class="b-cap"><b>1st</b> NASA Space Apps 2024</span></a>
+<a class="b-pin b-note b-blue" href="#experience" data-open="boardy" style="--x:40%;--y:43%;--w:11.5%;--r:3deg;--pc:var(--red);--mw:60%"><div class="b-big">Top 1%</div><p>of applicants. AI and Growth Fellow, Boardy.</p></a>
+<a class="b-pin b-card" href="#more" data-open="now" style="--x:4%;--y:71%;--w:20%;--r:1.4deg;--pc:var(--yel)"><p class="b-h">Now</p><p>Automating production planning at Kawartha Dairy. K-swapping a Honda Fit with GroupN Racing.</p></a>
+<a class="b-pin b-pola" href="#archive" data-open="p1" style="--x:28%;--y:65%;--w:11.5%;--r:-5deg;--mw:60%"><img src="photos/civic.jpg" width="702" height="878" alt="Pink and black Honda Civic Type R"><span class="b-cap">Archive</span></a>
+<a class="b-pin b-print" href="#cfop" data-open="cfop" style="--x:56%;--y:35%;--w:22%;--r:-2deg;--pc:var(--yel)"><img src="photos/cfop.jpg" width="1192" height="760" alt="cfop.io home page"><span class="b-cap"><b>cfop.io</b><span>Cube trainer, 2026</span></span></a>
+<a class="b-pin b-badge" href="#experience" data-open="wareshare" style="--x:44%;--y:72%;--w:17.5%;--r:-1.6deg;--pc:#1b1b1b"><span class="b-k">WareShare</span><b>Product Manager</b><span>A marketplace for warehouse space. Since 2026.</span></a>
+<a class="b-pin b-tick" href="#fit6" data-open="fit6" style="--x:65%;--y:76%;--w:17%;--r:1.5deg;--px:88%">Admit one<b>North American dream tour</b>6 cities, August 2025</a>
+<a class="b-pin b-card" href="#experience" data-open="rocketry" style="--x:83%;--y:40%;--w:14%;--r:2deg;--pc:var(--red)"><p class="b-h">Rocketry</p><p>On-Board Camera Lead, Ontario Tech. 2023–2025.</p></a>
+<a class="b-pin b-award b-third" href="#awards" data-open="hacks" style="--x:87%;--y:68%;--w:10%;--r:-2.5deg;--pc:var(--yel);--mw:56%"><div class="b-big">3rd</div><p>Ontario Engineering Competition 2025</p></a><button type="button" class="b-snd" id="snd" aria-pressed="true">Sound on</button><span class="b-hint">Drag anything. Click to pick it up.</span></div>
+  
+</section>
+
+<div id="work">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+
+
+
+
+<section class="block wrap" id="workpage">
+  <div class="block-head rv"><h3>Work</h3><span class="mono">Where I've worked</span></div>
+  <div class="prs"><button type="button" class="pr rv" data-open="fit6"><span class="pa"><span class="pn"><img src="photos/fit6-post-1.jpg" alt="Filipinos in the 6ix post" style="object-position:50% 50%" loading="lazy"></span></span><span class="pb"><span class="pn"><img src="photos/fit6-post-2.jpg" alt="Filipinos in the 6ix post" style="object-position:50% 50%" loading="lazy"></span><span class="pn"><img src="photos/fit6-post-3.jpg" alt="Filipinos in the 6ix post" style="object-position:50% 50%" loading="lazy"></span></span><span class="pt"><b>Filipinos in the 6ix</b><span class="prole">Head of Operations and Product Manager</span><i>Since May 2022</i><span class="pd">A Filipino cultural platform in Toronto. 700K+ followers, events with 10K+ attendees, and a 6-city U.S. tour.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="wareshare"><span class="pa"><span class="pn pw xl" style="--bg:#141413;--fg:#fbfaf6"><b>Ware<br>Share</b></span></span><span class="pb"><span class="pn pw " style="--bg:#ffd21f;--fg:#141413"><b>PM</b><i>Product Manager</i></span><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>2026</b><i>Since March</i></span></span><span class="pt"><b>WareShare</b><span class="prole">Product Manager</span><i>Since Mar 2026</i><span class="pd">A marketplace for warehouse space.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="boardy"><span class="pa"><span class="pn pw xl" style="--bg:#cfe6ff;--fg:#141413"><b>Top 1%</b><i>of applicants</i></span></span><span class="pb"><span class="pn pw " style="--bg:#141413;--fg:#fbfaf6"><b>AI</b><i>and Growth Fellow</i></span><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>Top 15</b><i>fastest-growing AI company, named later</i></span></span><span class="pt"><b>Boardy</b><span class="prole">AI and Growth Fellow</span><i>Oct 2025 – Jan 2026</i><span class="pd">An AI product fellowship at an AI networking startup.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="atsign"><span class="pa"><span class="pn"><img src="photos/golden-gate.jpg" alt="Golden Gate Bridge at dusk" style="object-position:50% 50%" loading="lazy"></span></span><span class="pb"><span class="pn pw " style="--bg:#e8334a;--fg:#fff"><b>18 mo</b><i>intern to Consultant PM</i></span><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>20K+</b><i>impressions in 8 weeks</i></span></span><span class="pt"><b>Atsign</b><span class="prole">Consultant Product Manager</span><i>May 2023 – Aug 2025</i><span class="pd">San Jose. Started as an intern and was promoted to Consultant Product Manager within 18 months.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="rocketry"><span class="pa"><span class="pn pw xl" style="--bg:#141413;--fg:#fbfaf6"><b>Rocketry</b><i>Ontario Tech</i></span></span><span class="pb"><span class="pn pw " style="--bg:#ffd21f;--fg:#141413"><b>Cam</b><i>On-board camera system</i></span><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>10+</b><i>member team</i></span></span><span class="pt"><b>Ontario Tech Rocketry</b><span class="prole">Aerostructures Engineer and On-Board Camera Lead</span><i>Sep 2023 – Apr 2025</i><span class="pd">Student rocketry team at Ontario Tech, Oshawa.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="lwv"><span class="pa"><span class="pn pw xl" style="--bg:#ffd21f;--fg:#141413"><b>Lead<br>With<br>Voice</b></span></span><span class="pb"><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>Youth</b><i>outreach</i></span><span class="pn pw " style="--bg:#141413;--fg:#fbfaf6"><b>2025</b><i>Since August</i></span></span><span class="pt"><b>Lead With Voice</b><span class="prole">Director of Youth Outreach</span><i>Since Aug 2025</i><span class="pd">Youth outreach.</span><span class="mono go">Open</span></span></button></div>
+</section>
+<section class="block wrap" id="projects">
+  <div class="block-head rv"><h3>Projects</h3><span class="mono">Things I built</span></div>
+  <div class="prs"><button type="button" class="pr rv" data-open="kendama"><span class="pa"><span class="pn"><img src="photos/kendama-island.jpg" alt="Kendama Island cover art" style="object-position:50% 50%" loading="lazy"></span></span><span class="pb"><span class="pn"><img src="photos/kendama-island.jpg" alt="" style="object-position:78% 30%" loading="lazy"></span><span class="pn pw " style="--bg:#ffd21f;--fg:#141413"><b>Roblox</b><i>game</i></span></span><span class="pt"><b>Kendama Island</b><i>2026</i><span class="pd">A Roblox game about kendama.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="cfop"><span class="pa"><span class="pn"><img src="photos/cfop.jpg" alt="cfop.io home page" style="object-position:50% 0%" loading="lazy"></span></span><span class="pb"><span class="pn pcube" aria-hidden="true"><span class="cb"><s style="background:#ffd21f"></s><s style="background:#e8334a"></s><s style="background:#2f6df6"></s><s style="background:#fff"></s><s style="background:#ffd21f"></s><s style="background:#27a35a"></s><s style="background:#e8334a"></s><s style="background:#ff8a1f"></s><s style="background:#ffd21f"></s></span></span><span class="pn pw " style="--bg:#141413;--fg:#fbfaf6"><b>F2L<br>OLL<br>PLL</b></span></span><span class="pt"><b>cfop.io</b><i>2026</i><span class="pd">A Rubik's Cube trainer. Learn to solve, then get fast.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="kawartha"><span class="pa"><span class="pn pcode"><span class="mono">targets = sql.today()<br>plc.write(targets)<br>hmi.refresh()<br>llm.report(output, targets)</span></span></span><span class="pb"><span class="pn pw " style="--bg:#ffd21f;--fg:#141413"><b>SQL</b><i>to PLC to HMI</i></span><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>Capstone</b><i>Since Aug 2026</i></span></span><span class="pt"><b>Kawartha Dairy</b><i>2026–2027</i><span class="pd">Production planning automation. Replacing manual target updates so operators see daily production in real time.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="honda"><span class="pa"><span class="pn pw xl" style="--bg:#e8334a;--fg:#fff"><b>K&#8209;swap</b><i>Honda Fit</i></span></span><span class="pb"><span class="pn pw " style="--bg:#141413;--fg:#fbfaf6"><b>K</b><i>series engine</i></span><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>GroupN</b><i>Racing</i></span></span><span class="pt"><b>K-swapped Honda Fit</b><i>Since Jan 2026</i><span class="pd">A K-series engine swap on a Honda Fit.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="disaster"><span class="pa"><span class="pn pmap"><span class="dots" aria-hidden="true"></span></span></span><span class="pb"><span class="pn pw " style="--bg:#e8334a;--fg:#fff"><b>3rd</b><i>Ontario Engineering Competition</i></span><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>LLM</b><i>alerts</i></span></span><span class="pt"><b>Disaster Live Tracker</b><i>Feb 2025</i><span class="pd">A real-time platform tracking natural disasters across Canada.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="tutorbo"><span class="pa"><span class="pn pw xl" style="--bg:#ffd21f;--fg:#141413"><b>“Hey<br>TutorBo”</b></span></span><span class="pb"><span class="pn pw " style="--bg:#141413;--fg:#fbfaf6"><b>AR</b><i>hands-free tutor</i></span><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>Cohere</b><i>NLP</i></span></span><span class="pt"><b>TutorBo!</b><i>Jan 2024</i><span class="pd">A hands-free AR tutor that lets students ask questions by voice. Built at Hack the Valley.</span><span class="mono go">Open</span></span></button><button type="button" class="pr rv" data-open="awards"><span class="pa"><span class="pn"><img src="photos/nasa-earth.jpg" alt="Earth from Apollo 17" style="object-position:50% 50%" loading="lazy"></span></span><span class="pb"><span class="pn pw " style="--bg:#141413;--fg:#fbfaf6"><b>1st</b><i>NASA Space Apps 2024</i></span><span class="pn pw ln" style="--bg:#fbfaf6;--fg:#141413"><b>1st</b><i>OTU Consulting 2023, Communications 2022</i></span></span><span class="pt"><b>Awards</b><i>2022–2025</i><span class="pd">1st at NASA Space Apps, 1st at two OTU engineering competitions, 2nd at the Autonomous Driving Club Hackathon, 3rd at the Ontario Engineering Competition.</span><span class="mono go">Open</span></span></button></div>
+</section>
+
+
+
+
+<section class="block wrap" id="archive">
+  <div class="block-head rv"><h3>Archive</h3><span class="mono">Photos by Wesley</span></div>
+  <p class="arch-lede rv">Some moments I've captured along the way, from projects, events and the people around them.</p>
+  <div class="arch rv"><figure><button type="button" class="arch-b" data-open="p1" aria-label="Open photo: Honda Civic Type R"><img src="photos/civic.jpg" alt="Honda Civic Type R" width="702" height="878" loading="lazy"></button><figcaption class="mono">Honda Civic Type R</figcaption></figure><figure><button type="button" class="arch-b" data-open="p2" aria-label="Open photo: In the crowd"><img src="photos/performer.jpg" alt="In the crowd at an event" width="702" height="878" loading="lazy"></button><figcaption class="mono">In the crowd at an event</figcaption></figure><figure><button type="button" class="arch-b" data-open="p3" aria-label="Open photo: BMW 6 Series"><img src="photos/bmw.jpg" alt="BMW 6 Series" width="702" height="878" loading="lazy"></button><figcaption class="mono">BMW 6 Series</figcaption></figure><figure><button type="button" class="arch-b" data-open="p4" aria-label="Open photo: Red Bull Gaming Studio"><img src="photos/redbull-studio.jpg" alt="Red Bull Gaming Studio" width="281" height="351" loading="lazy"></button><figcaption class="mono">Red Bull Gaming Studio</figcaption></figure><figure><button type="button" class="arch-b" data-open="p5" aria-label="Open photo: Portrait"><img src="photos/portrait-couch.jpg" alt="Portrait" width="280" height="353" loading="lazy"></button><figcaption class="mono">Portrait</figcaption></figure></div>
+</section>
+
+
+<section class="block wrap" id="blog">
+  <div class="block-head rv"><h3>Blog</h3><span class="mono">Notes on what I'm building</span></div>
+  <p class="arch-lede rv">Nothing posted yet. First post is on the way.</p>
+</section>
+<section class="block wrap" id="info">
+  <div class="block-head rv"><h3>Contact</h3><span class="mono">Toronto</span></div>
+  <p class="arch-lede rv">Email is the fastest way to reach me.</p>
+  <p class="mail rv"><a href="mailto:wesleykdeguzman@gmail.com">wesleykdeguzman@gmail.com</a><button type="button" id="copymail">Copy</button></p>
+  <div class="links contact rv">
+    <a href="https://www.instagram.com/wesleyy.kyle/" rel="noopener" target="_blank"><span class="mono">Instagram</span>@wesleyy.kyle</a>
+    <a href="https://www.linkedin.com/in/wesley-kyle-de-guzman-46529b207/" rel="noopener" target="_blank"><span class="mono">LinkedIn</span>Wesley Kyle De Guzman</a>
+    <a href="https://www.instagram.com/filipinosinthe6ix/" rel="noopener" target="_blank"><span class="mono">Filipinos in the 6ix</span>@filipinosinthe6ix</a>
+  </div>
+  <div class="about rv">
+    <h4>Engineer on paper, builder in practice</h4>
+    <div><p>I'm Wesley Kyle De Guzman, born in Toronto and finishing Industrial Engineering at Ontario Tech University in April 2027.</p><p>Industrial engineers work out how things get made. I like the part where they actually get made. I'm usually the one who writes the plan, then opens the laptop, the toolbox or the camera bag to help finish it.</p></div>
+    <dl><div><dt>I code with</dt><dd>Python, SQL, MATLAB, PLCs</dd></div><div><dt>I plan with</dt><dd>Jira, Figma, roadmaps, user research, A/B tests, Agile and Scrum</dd></div><div><dt>I measure with</dt><dd>Tableau, Power BI, Excel, KPI dashboards</dd></div><div><dt>Certificate</dt><dd>IBM SkillsBuild Cybersecurity Analyst</dd></div></dl>
+  </div>
+  <p class="mono credits rv">Golden Gate Bridge photo: Carol M. Highsmith, Library of Congress. Earth photo: NASA, Apollo 17. All other photos by Wesley.</p>
+</section>
+</main>
+<main id="tlpage" hidden><section class="block wrap" id="timeline"><a class="open back" href="#top">Back to the board</a><h1 class="tl-h">Timeline</h1><p class="mono">2022–2027 / newest first / tap a card for the details</p><div class="tl-run"><span class="tl-line" aria-hidden="true"><i></i><b></b></span><div class="tl-year"><h2>2027</h2><div><article class="tl-e"><span class="mono">Apr</span><details><summary><h3>Graduating from Ontario Tech University</h3><p class="tl-r">B.Eng in Industrial Engineering</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Coursework: AI and Machine Learning, Industrial Automation (PLCs), Operations Research, Data Analytics, Integrated and Digital Manufacturing, Project Management.</li></ul></details></article></div></div><div class="tl-year"><h2>2026</h2><div><article class="tl-e"><span class="mono">Dec</span><details><summary><h3>Kendama Island</h3><p class="tl-r">Roblox game, Studio MOKR</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>A Roblox game about kendama, out on Roblox.</li></ul></details></article><article class="tl-e"><span class="mono">Dec</span><details><summary><h3>cfop.io</h3><p class="tl-r">Web app</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>A Rubik's Cube trainer: learn to solve, then get fast.</li></ul></details></article><article class="tl-e"><span class="mono">Aug</span><details><summary><h3>Kawartha Dairy</h3><p class="tl-r">Production Planning Automation, capstone project</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Studying the production floor to map how daily targets are set and communicated to operators.</li><li>Connecting Python and SQL to the plant's PLC so the HMI auto-updates with daily production targets.</li><li>Integrating an LLM to generate end-of-day production reports comparing output to targets.</li><li>Replacing manual target updates, giving operators real-time visibility into daily production.</li></ul></details></article><article class="tl-e"><span class="mono">Mar</span><details><summary><h3>WareShare</h3><p class="tl-r">Product Manager</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Signed new warehouse owners onto the marketplace, using their feedback to simplify the listing process.</li><li>Helped redesign and launch the website to make warehouse space easier to search and compare.</li><li>Designed SOPs and KPI reporting templates to standardize partner onboarding and track performance.</li><li>Owned marketing for both sides of the marketplace, warehouse owners and businesses seeking space.</li></ul></details></article><article class="tl-e"><span class="mono">Jan</span><details><summary><h3>K-swapped Honda Fit</h3><p class="tl-r">GroupN Racing</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Planned and documented a K-series engine swap on a Honda Fit, from parts sourcing to installation.</li><li>Secured and managed sponsorship partners, delivering build updates and media content on schedule.</li><li>Tracked build progress, risks and dependencies to keep mechanical and media work on track.</li></ul></details></article></div></div><div class="tl-year"><h2>2025</h2><div><article class="tl-e"><span class="mono">Oct</span><details><summary><h3>Boardy</h3><p class="tl-r">AI and Growth Fellow, until January 2026</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Selected for an AI product fellowship, top 1% of applicants, alongside students from top global universities.</li><li>Analyzed user feedback and engagement data to find friction points, shaping go-to-market messaging.</li><li>Worked with fellows and the Boardy team on growth experiments for an AI networking startup later named a top 15 fastest-growing AI company.</li></ul></details></article><article class="tl-e"><span class="mono">Aug</span><details><summary><h3>North American dream tour</h3><p class="tl-r">Filipinos in the 6ix, six cities</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Led sponsor, venue and creator planning, producing filmed interviews and podcasts.</li></ul></details></article><article class="tl-e"><span class="mono">Aug</span><details><summary><h3>Lead With Voice</h3><p class="tl-r">Director of Youth Outreach</p></div></article><article class="tl-e"><span class="mono">Aug</span><div><h3>Atsign</h3><p class="tl-r">Finished as Consultant Product Manager</p></div></article><article class="tl-e"><span class="mono">Apr</span><div><h3>Ontario Tech Rocketry</h3><p class="tl-r">Finished two seasons</p></div></article><article class="tl-e"><span class="mono">Feb</span><div><h3>Canadian Natural Disaster Live Tracker</h3><p class="tl-r">Ontario Engineering Competition, 3rd place in programming</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Defined requirements and architecture for a real-time platform tracking disasters across Canada.</li><li>Integrated an LLM to turn raw disaster feeds into plain-language summaries and alerts.</li><li>Built data pipelines for ingestion, transformation and visualization.</li><li>Led UI/UX design and feature prioritization to ship a working product under competition time limits.</li></ul></details></article><article class="tl-e"><span class="mono"></span><details><summary><h3>Autonomous Driving Club Hackathon</h3><p class="tl-r">2nd place</p></div></article></div></div><div class="tl-year"><h2>2024</h2><div><article class="tl-e"><span class="mono">Jan</span><div><h3>TutorBo! AI Tutoring Assistant</h3><p class="tl-r">Hack the Valley, UofT Scarborough</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Led product development of a hands-free AR tutor that lets students ask questions by voice.</li><li>Built conversational AI using Cohere NLP and speech recognition to guide students in real time.</li></ul></details></article><article class="tl-e"><span class="mono"></span><details><summary><h3>NASA Space Apps Challenge</h3><p class="tl-r">1st place</p></div></article><article class="tl-e"><span class="mono"></span><div><h3>FIT6 U.S. tour</h3><p class="tl-r">Filipinos in the 6ix</p></div></article></div></div><div class="tl-year"><h2>2023</h2><div><article class="tl-e"><span class="mono">Sep</span><div><h3>Ontario Tech Rocketry</h3><p class="tl-r">Aerostructures Engineer and On-Board Camera Lead, until April 2025</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Led design and testing of the rocket's on-board camera system against flight requirements.</li><li>Load-tested airframe structures for vibration and shock, redesigning failed parts for durability.</li><li>Managed timelines and handoffs across a 10+ member team spanning design, manufacturing and testing.</li></ul></details></article><article class="tl-e"><span class="mono">Aug</span><details><summary><h3>Filipino Heritage Hoopfest</h3><p class="tl-r">First year helping organize it</p></div></article><article class="tl-e"><span class="mono">May</span><div><h3>Atsign</h3><p class="tl-r">Intern, then Consultant Product Manager, until August 2025. San Jose, California</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Presented roadmap and technical recommendations to leadership, informing major product decisions.</li><li>Built weekly KPI dashboards tracking adoption, throughput and system usage to guide product priorities.</li><li>Shaped positioning through competitor research and content tests, earning 20K+ impressions in 8 weeks.</li><li>Promoted from intern to Consultant Product Manager within 18 months.</li></ul></details></article><article class="tl-e"><span class="mono"></span><details><summary><h3>OTU Engineering Consulting Competition</h3><p class="tl-r">1st place</p></div></article></div></div><div class="tl-year"><h2>2022</h2><div><article class="tl-e"><span class="mono">Sep</span><div><h3>Ontario Tech Engineering Society</h3><p class="tl-r">Council Chairman, until August 2023</p></div></article><article class="tl-e"><span class="mono">Jul</span><div><h3>Overwatch Championship Series</h3><p class="tl-r">Crowd support</p></div></article><article class="tl-e"><span class="mono">May</span><div><h3>Filipinos in the 6ix</h3><p class="tl-r">Head of Operations and Product Manager</p><span class="tl-more mono" aria-hidden="true">Details</span></summary><ul><li>Owned video strategy, growing to 700K+ followers and lifting engagement 35% year over year through A/B tests.</li><li>Launched community events with 10K+ attendees, with custom registration and waiver-tracking systems used by coaches, vendors and event staff.</li><li>Drove $200K+ in revenue through sponsorships and merch, managing production from sourcing to fulfillment.</li></ul></details></article><article class="tl-e"><span class="mono"></span><div><h3>OTU Communications Competition</h3><p class="tl-r">1st place</p></div></article></div></div></div></section></main>
+
+
+<footer>
+  <div class="wrap mono"><span>Wesley Kyle De Guzman, Toronto</span><span>Press K or / to jump to a project</span></div>
+</footer>
+
+<template id="w-fit6"><div class="w"><p class="mono">Head of Operations and Product Manager / Since May 2022</p><h2>Filipinos in the 6ix</h2><p class="w-lede">A Filipino cultural platform in Toronto.</p><div class="w-figs"><div><strong>700K+</strong><span class="mono">Followers</span></div><div><strong>10K+</strong><span class="mono">Event attendees</span></div><div><strong>$200K+</strong><span class="mono">Sponsors and merch</span></div><div><strong>35%</strong><span class="mono">Engagement, year over year</span></div></div><div class="w-split"><ul class="w-list"><li>Owned video strategy and ran A/B tests on content.</li><li>Launched community events, with custom registration and waiver-tracking systems used by coaches, vendors and event staff.</li><li>Ran sponsorships and merch, managing production from sourcing to fulfillment.</li><li>Led sponsor, venue and creator planning for a 6-city tour in August 2025, producing filmed interviews and podcasts.</li></ul><div class="phone"><span class="ph-isl"></span><span class="ph-scr"><img class="ig-shot" src="photos/fit6-ig.jpg" width="656" height="2286" alt="The Filipinos in the 6ix Instagram profile: 7,302 posts, 700K followers, 480 following, and a grid of recent posts" loading="lazy"></span></div></div><a class="open" href="https://www.instagram.com/filipinosinthe6ix/" rel="noopener" target="_blank">Filipinos in the 6ix on Instagram</a></div></template><template id="w-atsign"><div class="w"><img class="w-img w-top" src="photos/golden-gate.jpg" alt="Golden Gate Bridge, San Francisco"><p class="mono">Consultant Product Manager / May 2023 – Aug 2025 / San Jose, California</p><h2>Atsign</h2><p class="w-lede">A networking security company in San Jose.</p><div class="w-figs"><div><strong>18 mo</strong><span class="mono">Intern to Consultant PM</span></div><div><strong>20K+</strong><span class="mono">Impressions in 8 weeks</span></div></div><ul class="w-list"><li>Presented roadmap and technical recommendations to leadership, informing major product decisions.</li><li>Built weekly KPI dashboards tracking adoption, throughput and system usage to guide product priorities.</li><li>Shaped positioning through competitor research and content tests.</li></ul></div></template><template id="w-boardy"><div class="w"><p class="mono">AI and Growth Fellow / Oct 2025 – Jan 2026</p><h2>Boardy</h2><p class="w-lede">An AI product fellowship at an AI networking startup, later named a top 15 fastest-growing AI company.</p><div class="w-figs"><div><strong>Top 1%</strong><span class="mono">Of applicants</span></div></div><ul class="w-list"><li>Selected alongside students from top global universities.</li><li>Analyzed user feedback and engagement data to find friction points, shaping go-to-market messaging.</li><li>Worked with fellows and the Boardy team on growth experiments.</li></ul></div></template><template id="w-wareshare"><div class="w"><p class="mono">Product Manager / Since Mar 2026 / Toronto</p><h2>WareShare</h2><p class="w-lede">A marketplace for warehouse space.</p><ul class="w-list"><li>Signed new warehouse owners onto the marketplace and used their feedback to simplify the listing process.</li><li>Helped redesign and launch the website to make warehouse space easier to search and compare.</li><li>Designed SOPs and KPI reporting templates to standardize partner onboarding and track performance.</li><li>Owned marketing for both sides of the marketplace.</li></ul></div></template><template id="w-rocketry"><div class="w"><p class="mono">Aerostructures Engineer and On-Board Camera Lead / Sep 2023 – Apr 2025</p><h2>Ontario Tech Rocketry</h2><p class="w-lede">Student rocketry team at Ontario Tech, Oshawa.</p><ul class="w-list"><li>Led design and testing of the rocket's on-board camera system against flight requirements.</li><li>Load-tested airframe structures for vibration and shock, redesigning failed parts for durability.</li><li>Managed timelines and handoffs across a 10+ member team spanning design, manufacturing and testing.</li></ul></div></template><template id="w-awards"><div class="w"><img class="w-img w-top w-sq" src="photos/nasa-earth.jpg" alt="Earth seen from Apollo 17, NASA photo"><p class="mono">2022–2025</p><h2>Awards</h2><p class="w-lede">Competitions and hackathons.</p><div class="w-figs"><div><strong>1st</strong><span class="mono">NASA Space Apps Challenge, 2024</span></div><div><strong>1st</strong><span class="mono">OTU Engineering Consulting Competition, 2023</span></div><div><strong>1st</strong><span class="mono">OTU Communications Competition, 2022</span></div><div><strong>2nd</strong><span class="mono">Autonomous Driving Club Hackathon, 2025</span></div><div><strong>3rd</strong><span class="mono">Ontario Engineering Competition, Programming, 2025</span></div></div></div></template><template id="w-now"><div class="w"><p class="mono">In progress</p><h2>Right now</h2><p class="w-lede">Two builds on the go.</p><ul class="w-list"><li><b>Kawartha Dairy, capstone.</b> Connecting Python and SQL to the plant's PLC so the HMI auto-updates with daily production targets, and using an LLM to write end-of-day reports comparing output to targets.</li><li><b>K-swapped Honda Fit, with GroupN Racing.</b> Planned and documented a K-series engine swap from parts sourcing to installation, and manage the sponsorship partners and build updates.</li></ul></div></template><template id="w-kendama"><div class="w"><p class="mono">Roblox game / 2026 / Studio MOKR</p><h2>Kendama Island</h2><p class="w-lede">A Roblox game about kendama.</p><img class="w-img " src="photos/kendama-island.jpg" alt="Kendama Island cover art" loading="lazy"><a class="open" href="https://www.roblox.com/games/95602743209981" rel="noopener" target="_blank">Play on Roblox</a></div></template><template id="w-cfop"><div class="w"><p class="mono">Web app / 2026</p><h2>cfop.io</h2><p class="w-lede">A Rubik's Cube trainer. Learn to solve, then get fast.</p><img class="w-img " src="photos/cfop.jpg" alt="cfop.io home page" loading="lazy"><a class="open" href="https://cfop.io" rel="noopener" target="_blank">Open cfop.io</a></div></template><template id="w-hacks"><div class="w"><p class="mono">Hackathons and competitions</p><h2>Disaster Live Tracker and TutorBo!</h2><p class="w-lede">Two things built against the clock.</p><ul class="w-list"><li><b>Canadian Natural Disaster Live Tracker, 2025.</b> A real-time platform tracking disasters across Canada, with an LLM turning raw feeds into plain-language alerts. 3rd place at the Ontario Engineering Competition.</li><li><b>TutorBo!, 2024.</b> A hands-free AR tutor that lets students ask questions by voice, built with Cohere NLP and speech recognition at Hack the Valley.</li></ul></div></template><template id="w-p1"><div class="w w-photo"><img class="w-img" src="photos/civic.jpg" alt="Honda Civic Type R"><div class="w-desc"><b>Honda Civic Type R</b><p>Pink and black Civic Type R, front on.</p><span class="mono">Photo by Wesley</span></div></div></template><template id="w-p2"><div class="w w-photo"><img class="w-img" src="photos/performer.jpg" alt="In the crowd"><div class="w-desc"><b>In the crowd</b><p>A performer in the middle of the crowd at an event.</p><span class="mono">Photo by Wesley</span></div></div></template><template id="w-p3"><div class="w w-photo"><img class="w-img" src="photos/bmw.jpg" alt="BMW 6 Series"><div class="w-desc"><b>BMW 6 Series</b><p>Yellow BMW 6 Series under a grey sky.</p><span class="mono">Photo by Wesley</span></div></div></template>
+<template id="w-p4"><div class="w w-photo"><img class="w-img" src="photos/redbull-studio.jpg" alt="Red Bull Gaming Studio"><div class="w-desc"><b>Red Bull Gaming Studio</b><p>Camera crew at work in the Red Bull Gaming Studio.</p><span class="mono">Photo by Wesley</span></div></div></template>
+<template id="w-p5"><div class="w w-photo"><img class="w-img" src="photos/portrait-couch.jpg" alt="Portrait"><div class="w-desc"><b>Portrait</b><p>Portrait on a pink couch.</p><span class="mono">Photo by Wesley</span></div></div></template>
+<template id="w-kawartha"><div class="w"><p class="mono">Capstone project / Ontario Tech / Since Aug 2026</p><h2>Production Planning Automation, Kawartha Dairy</h2><p class="w-lede">Replacing manual target updates so operators see daily production in real time.</p><ul class="w-list"><li>Studying the production floor to map how daily targets are set and communicated to operators.</li><li>Connecting Python and SQL to the plant's PLC so the HMI auto-updates with daily production targets.</li><li>Integrating an LLM to generate end-of-day production reports comparing output to targets.</li></ul></div></template><template id="w-honda"><div class="w"><p class="mono">GroupN Racing / Since Jan 2026</p><h2>K-swapped Honda Fit</h2><p class="w-lede">A K-series engine swap on a Honda Fit.</p><ul class="w-list"><li>Planned and documented the swap, from parts sourcing to installation.</li><li>Secured and managed sponsorship partners, delivering build updates and media content on schedule.</li><li>Tracked build progress, risks and dependencies to keep mechanical and media work on track.</li></ul></div></template><template id="w-disaster"><div class="w"><p class="mono">Ontario Engineering Competition 2025 / 3rd place</p><h2>Canadian Natural Disaster Live Tracker</h2><p class="w-lede">A real-time platform tracking disasters across Canada.</p><ul class="w-list"><li>Defined requirements and architecture for the platform.</li><li>Integrated an LLM to turn raw disaster feeds into plain-language summaries and alerts.</li><li>Built data pipelines for ingestion, transformation and visualization.</li><li>Led UI/UX design and feature prioritization to ship a working product under competition time limits.</li></ul></div></template><template id="w-tutorbo"><div class="w"><p class="mono">Hack the Valley, UofT Scarborough / Jan 2024</p><h2>TutorBo! AI Tutoring Assistant</h2><p class="w-lede">A hands-free AR tutor that lets students ask questions by voice.</p><ul class="w-list"><li>Led product development.</li><li>Built conversational AI using Cohere NLP and speech recognition to guide students in real time.</li></ul></div></template>
+<template id="w-lwv"><div class="w"><p class="mono">Director of Youth Outreach / Since Aug 2025</p><h2>Lead With Voice</h2><p class="w-lede">Youth outreach.</p></div></template>
+<dialog id="sheet" aria-label="Highlight"><span class="dot" aria-hidden="true"></span><button type="button" class="x" id="sheetx" aria-label="Close">&times;</button><div id="sheetbody"></div></dialog>
+<dialog id="pal" aria-label="Jump to a project">
+  <div class="pin">
+    <span class="mono" aria-hidden="true">Go</span>
+    <input id="pq" type="text" placeholder="Search projects, sections, links" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="pl" aria-autocomplete="list">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="plist" id="pl" role="listbox"></ul>
+  <div class="pfoot"><span>Up/Down to move</span><span>Enter to open</span></div>
+</dialog>
+
+<script>
+(function(){
+  var d=document, root=d.documentElement; root.classList.add('js');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal
+  var rv=[].slice.call(d.querySelectorAll('.rv'));
+  if(reduce||/[?&]still/.test(location.search)||!('IntersectionObserver' in window)){rv.forEach(function(e){e.classList.add('in')})}
+  else{
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(e){io.observe(e)});
+    setTimeout(function(){rv.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')})},1200);
+  }
+
+  // cursor light on every frame edge
+  if(matchMedia('(hover:hover)').matches){
+    var frames=[].slice.call(d.querySelectorAll('.frame')),px=0,py=0,q=false;
+    function paint(){q=false;frames.forEach(function(f){var r=f.getBoundingClientRect();
+      if(r.bottom<-300||r.top>innerHeight+300)return;
+      f.style.setProperty('--mx',(px-r.left)+'px');f.style.setProperty('--my',(py-r.top)+'px')})}
+    function ask(){if(!q){q=true;requestAnimationFrame(paint)}}
+    addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;ask()},{passive:true});
+    addEventListener('scroll',ask,{passive:true});
+  }
+
+  // command palette
+  var items=[
+    ['Work','Filipinos in the 6ix','#fit6','Community, since 2022','photos/fit6-post-1.jpg'],
+    ['Projects','Kendama Island','#kendama','Roblox game, 2026','photos/kendama-island.jpg'],
+    ['Projects','cfop.io','#cfop','Cube trainer, 2026','photos/cfop.jpg'],
+    ['Projects','K-swapped Honda Fit','#more','Cars, 2026'],
+['Projects','Kawartha Dairy','#more','Capstone, 2026'],
+['Projects','Disaster Live Tracker','#more','3rd at OEC 2025'],
+['Projects','TutorBo!','#more','Hack the Valley 2024'],
+['Work','WareShare','#wareshare','Product Manager'],
+['Work','Boardy','#boardy','AI and Growth Fellow'],
+['Work','Atsign','#atsign','Consultant Product Manager'],
+['Work','Ontario Tech Rocketry','#rocketry','On-Board Camera Lead'],
+['Go to','Awards','#awards','2022–2025'],
+['Go to','Timeline','#timeline','2022–2027'],
+    ['Go to','Archive','#archive','Photos'],
+    ['Go to','Blog','#blog','Notes'],
+['Go to','Contact','#info','Email and links'],
+    ['Links','Email','mailto:wesleykdeguzman@gmail.com','wesleykdeguzman@gmail.com'],
+    ['Links','Instagram','https://www.instagram.com/wesleyy.kyle/','@wesleyy.kyle'],
+    ['Links','LinkedIn','https://www.linkedin.com/in/wesley-kyle-de-guzman-46529b207/','Profile']
+  ];
+  var pal=d.getElementById('pal'),pq=d.getElementById('pq'),pl=d.getElementById('pl'),sel=0,shown=[];
+  if(!pal.showModal){d.getElementById('kopen').hidden=true;return}
+  function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+  function render(){
+    var s=pq.value.trim().toLowerCase();pl.textContent='';shown=[];var g='';
+    items.forEach(function(it){
+      if(s&&(it[1]+' '+it[3]+' '+it[0]).toLowerCase().indexOf(s)<0)return;
+      if(it[0]!==g){g=it[0];var h=el('li','grp mono',g);h.setAttribute('role','presentation');pl.appendChild(h)}
+      var li=el('li');li.setAttribute('role','presentation');
+      var a=el('a');a.href=it[2];a.setAttribute('role','option');a.id='po'+shown.length;a.tabIndex=-1;
+      if(it[4]){var im=el('img');im.src=it[4];im.alt='';a.appendChild(im)}else{a.appendChild(el('span','ico',it[1].charAt(0)))}
+      a.appendChild(el('span','',it[1]));a.appendChild(el('small','',it[3]));
+      (function(i){a.addEventListener('mousemove',function(){if(sel!==i){sel=i;mark()}})})(shown.length);
+      a.addEventListener('click',function(){pal.close()});
+      li.appendChild(a);pl.appendChild(li);shown.push(a);
+    });
+    if(!shown.length)pl.appendChild(el('li','pempty','Nothing matches.'));
+    sel=0;mark();
+  }
+  function mark(){shown.forEach(function(a,i){a.setAttribute('aria-selected',i===sel?'true':'false')});
+    if(shown[sel]){pq.setAttribute('aria-activedescendant',shown[sel].id);shown[sel].scrollIntoView({block:'nearest'})}}
+  function open(){if(pal.open)return;pq.value='';render();pal.showModal();pq.focus()}
+  d.getElementById('kopen').addEventListener('click',open);
+  pal.addEventListener('click',function(e){if(e.target===pal)pal.close()});
+  pq.addEventListener('input',render);
+  pq.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'){e.preventDefault();sel=Math.min(shown.length-1,sel+1);mark()}
+    else if(e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,sel-1);mark()}
+    else if(e.key==='Enter'&&shown[sel]){e.preventDefault();shown[sel].click()}
+  });
+  addEventListener('keydown',function(e){
+    if(pal.open)return;
+    var t=e.target,typing=t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.isContentEditable);
+    if(((e.key==='k'||e.key==='K')&&(e.metaKey||e.ctrlKey))||(!typing&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&(e.key==='k'||e.key==='K'||e.key==='/'))){e.preventDefault();open()}
+  });
+  if(location.hash==='#palette')open();
+})();
+</script>
+<script>
+(function(){
+var d=document,b=d.getElementById("board"),sheet=d.getElementById("sheet"),body=d.getElementById("sheetbody"),snd=d.getElementById("snd");
+var mq=matchMedia("(max-width:760px)"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches,z=10,cur=null,busy=false;
+/* ---- sound, all synthesised ---- */
+var AC=window.AudioContext||window.webkitAudioContext,ac=null,on=true;
+try{if(localStorage.getItem("wk-snd")==="0")on=false}catch(_){}
+function lab(){snd.textContent=on?"Sound on":"Sound off";snd.setAttribute("aria-pressed",String(on))}lab();
+snd.addEventListener("click",function(){on=!on;try{localStorage.setItem("wk-snd",on?"1":"0")}catch(_){}lab();if(on)fx("pick")});
+function ctx(){if(!AC||!on)return null;if(!ac)ac=new AC();if(ac.state==="suspended")ac.resume();return ac}
+function blip(f0,f1,dur,type,vol,at){var c=ctx();if(!c)return;var t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.02)}
+function swish(dur,f0,f1,vol,at){var c=ctx();if(!c)return;var t=c.currentTime+(at||0),n=Math.floor(c.sampleRate*dur),buf=c.createBuffer(1,n,c.sampleRate),a=buf.getChannelData(0);for(var i=0;i<n;i++)a[i]=(Math.random()*2-1)*Math.pow(1-i/n,1.6);
+ var s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=buf;f.type="bandpass";f.Q.value=.9;f.frequency.setValueAtTime(f0,t);f.frequency.exponentialRampToValueAtTime(f1,t+dur);g.gain.value=vol;s.connect(f).connect(g).connect(c.destination);s.start(t)}
+function pop(f0,f1,dur,vol,at){var c=ctx();if(!c)return;var t=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type="sine";o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*.6);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur+.03)}
+function fx(k){try{
+ if(k==="pick"){pop(520,780,.09,.05)}
+ else if(k==="put"){pop(640,460,.09,.045)}
+ else if(k==="grab"){}
+ else if(k==="drop"){pop(560,470,.06,.025)}
+}catch(_){}}
+window.__fx=fx;
+/* ---- windows ---- */
+function rect(e){var r=e.getBoundingClientRect();return r}
+function fly(from,rev){var r=rect(sheet),sx=from.width/r.width,sy=from.height/r.height,rot=cur?parseFloat(getComputedStyle(cur).getPropertyValue("--r"))||0:0;
+ var k=[{transform:"translate("+(from.left-r.left)+"px,"+(from.top-r.top)+"px) scale("+sx+","+sy+") rotate("+rot+"deg)",opacity:.55},{transform:"none",opacity:1}];
+ return sheet.animate(rev?k.reverse():k,{duration:rev?260:430,easing:rev?"cubic-bezier(.5,0,.8,.4)":"cubic-bezier(.2,.9,.25,1.06)",fill:"both"})}
+function open(key,p){var t=d.getElementById("w-"+key);if(!t||busy||sheet.open)return;cur=p;body.textContent="";body.appendChild(t.content.cloneNode(true));
+ var from=rect(p);fx("pick");sheet.classList.toggle("ph",/^p\d/.test(key));sheet.showModal();sheet.scrollTop=0;p.classList.add("gone");
+ if(!calm&&sheet.animate){busy=true;var a=fly(from,false);a.onfinish=a.oncancel=function(){busy=false;a.cancel()}}}
+function shut(){if(!sheet.open||busy)return;var p=cur;function done(){busy=false;sheet.close();if(p){p.classList.remove("gone");if(!calm&&p.animate)p.animate([{transform:"rotate(var(--r,0deg)) scale(1.07)"},{transform:"rotate(var(--r,0deg)) scale(1)"}],{duration:260,easing:"cubic-bezier(.3,1.8,.5,1)"});try{p.focus({preventScroll:true})}catch(_){}}cur=null}
+ fx("put");if(calm||!sheet.animate||!p){done();return}busy=true;p.classList.remove("gone");var to=rect(p);p.classList.add("gone");var a=fly(to,true);a.onfinish=function(){a.cancel();done()}}
+sheet.addEventListener("cancel",function(e){e.preventDefault();shut()});
+sheet.addEventListener("click",function(e){if(e.target===sheet)shut()});
+d.getElementById("sheetx").addEventListener("click",shut);
+window.__sheet={open:open,shut:shut};var cm=d.getElementById("copymail");if(cm)cm.addEventListener("click",function(){var t="wesleykdeguzman@gmail.com";function ok(){cm.textContent="Copied";setTimeout(function(){cm.textContent="Copy"},1600)}if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){});});[].forEach.call(d.querySelectorAll(".arch-b,.pr"),function(x){x.addEventListener("click",function(){open(x.dataset.open,x)})});
+if(!calm&&matchMedia("(hover:hover)").matches)[].forEach.call(d.querySelectorAll(".tile"),function(t){t.addEventListener("pointermove",function(e){var r=t.getBoundingClientRect();t.style.setProperty("--ry",((e.clientX-r.left)/r.width-.5)*7+"deg");t.style.setProperty("--rx",(.5-(e.clientY-r.top)/r.height)*7+"deg")});t.addEventListener("pointerleave",function(){t.style.removeProperty("--rx");t.style.removeProperty("--ry")})});
+/* ---- board: drag and click ---- */
+[].forEach.call(d.querySelectorAll(".b-pin"),function(p){var g=null,b=p.parentElement;
+ p.addEventListener("pointerdown",function(e){if(mq.matches||e.button)return;var r=b.getBoundingClientRect();g={x:e.clientX,y:e.clientY,l:p.offsetLeft,t:p.offsetTop,w:r.width,h:r.height,m:0,id:e.pointerId};try{p.setPointerCapture(e.pointerId)}catch(_){}});
+ p.addEventListener("pointermove",function(e){if(!g)return;var dx=e.clientX-g.x,dy=e.clientY-g.y;if(!g.m){if(Math.hypot(dx,dy)<6)return;g.m=1;p.classList.add("b-drag");p.style.zIndex=++z;try{p.setPointerCapture(g.id)}catch(_){}fx("grab")}
+  p.style.left=Math.max(-.2*p.offsetWidth,Math.min(g.w-.8*p.offsetWidth,g.l+dx))/g.w*100+"%";p.style.top=Math.max(0,Math.min(g.h-40,g.t+dy))/g.h*100+"%"});
+ function up(){if(!g)return;if(g.m){p.dataset.moved="1";setTimeout(function(){delete p.dataset.moved},60);fx("drop")}g=null;p.classList.remove("b-drag")}
+ p.addEventListener("pointerup",up);p.addEventListener("pointercancel",up);
+ p.addEventListener("dragstart",function(e){e.preventDefault()});
+ p.addEventListener("click",function(e){if(!p.dataset.open)return;e.preventDefault();if(p.dataset.moved)return;open(p.dataset.open,p)})});
+})();
+</script><script>
+(function(){var d=document,home=d.getElementById("top"),tl=d.getElementById("tlpage"),hero=d.querySelector(".hero"),back=d.getElementById("backlink");
+var P={work:"work",workpage:"work",fit6:"work",wareshare:"work",boardy:"work",atsign:"work",rocketry:"work",experience:"work",projects:"projects",kendama:"projects",cfop:"projects",more:"projects",awards:"projects",archive:"archive",blog:"blog",info:"info",contact:"info",timeline:"timeline"};
+var secs=["workpage","projects","archive","blog","info"].map(function(i){return d.getElementById(i)}).filter(Boolean),first=true;
+function route(){var h=location.hash.slice(1),pg=P[h]||"home";
+ home.hidden=pg==="timeline";tl.hidden=pg!=="timeline";hero.hidden=pg!=="home";back.hidden=pg==="home";
+ secs.forEach(function(s){s.hidden=P[s.id]!==pg;if(!s.hidden)[].forEach.call(s.querySelectorAll(".rv"),function(e){e.classList.add("in")})});
+ [].forEach.call(d.querySelectorAll(".nav nav a"),function(a){var k=a.getAttribute("href").slice(1);if(P[k]===pg)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ var e=h&&h!==pg&&d.getElementById(h);if(e&&pg!=="home")e.scrollIntoView();else if(!first||pg!=="home")scrollTo(0,0);first=false}
+addEventListener("hashchange",route);route();
+})();
+</script>
+<script>(function(){var d=document,run=d.querySelector(".tl-run");if(!run)return;var es=[].slice.call(run.querySelectorAll(".tl-e")),tk=false;
+if(!/[?&]still/.test(location.search))d.documentElement.classList.add("tl-js");
+function up(){tk=false;if(!run.offsetParent)return;var r=run.getBoundingClientRect(),y=Math.max(0,Math.min(r.height,innerHeight*.6-r.top));run.style.setProperty("--p",y+"px");
+ es.forEach(function(e){if(e.getBoundingClientRect().top<innerHeight*.72)e.classList.add("on");else e.classList.remove("on")})}
+function q(){if(!tk){tk=true;requestAnimationFrame(up)}}
+addEventListener("scroll",q,{passive:true});addEventListener("resize",q);addEventListener("hashchange",function(){setTimeout(up,60)});setTimeout(up,80)})();</script>
+</body>
+</html>
